@@ -1,0 +1,37 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/local-seo-2", "destination": "/services/local-seo", "permanent": true },
+    { "source": "/small-business-seo", "destination": "/services/small-business-seo", "permanent": true },
+    { "source": "/on-page-seo", "destination": "/services/on-page-seo", "permanent": true },
+    { "source": "/aeo-services", "destination": "/services/aeo-services", "permanent": true },
+    { "source": "/ai-seo-services", "destination": "/services/ai-seo-services", "permanent": true },
+    { "source": "/google-ai-mode", "destination": "/services/google-ai-mode", "permanent": true },
+    { "source": "/search-everywhere-optimization", "destination": "/services/search-everywhere-optimization", "permanent": true },
+    { "source": "/blogger-outreach-services", "destination": "/services/blogger-outreach-services", "permanent": true },
+    { "source": "/guest-post-services", "destination": "/services/guest-post-services", "permanent": true },
+    { "source": "/link-building-services", "destination": "/services/link-building-services", "permanent": true },
+    { "source": "/home-6-2", "destination": "/home-6", "permanent": true },
+    { "source": "/blog/page/:page", "destination": "/blog?page=:page", "permanent": true },
+    { "source": "/digital-marketing-for-small-businesses", "destination": "/blog/digital-marketing-for-small-businesses", "permanent": true },
+    { "source": "/build-high-converting-marketing-website", "destination": "/blog/build-high-converting-marketing-website", "permanent": true },
+    { "source": "/secure-wordpress-website", "destination": "/blog/secure-wordpress-website", "permanent": true },
+    { "source": "/best-seo-hyderabad", "destination": "/blog/best-seo-hyderabad", "permanent": true },
+    { "source": "/digital-marketing-agency-pricing-guide-2", "destination": "/blog/digital-marketing-agency-pricing-guide-2", "permanent": true },
+    { "source": "/digital-marketing-agency-pricing-guide", "destination": "/blog/digital-marketing-agency-pricing-guide", "permanent": true },
+    { "source": "/how-to-bring-fold-to-your-startup-company-with", "destination": "/blog/how-to-bring-fold-to-your-startup-company-with", "permanent": true },
+    { "source": "/you-should-know-everything-about-build-apartment", "destination": "/blog/you-should-know-everything-about-build-apartment", "permanent": true },
+    { "source": "/we-building-everything-that-you-needed", "destination": "/blog/we-building-everything-that-you-needed", "permanent": true },
+    { "source": "/lead-designers-ui-ux-core-checklist-2", "destination": "/blog/lead-designers-ui-ux-core-checklist-2", "permanent": true },
+    { "source": "/lead-designers-ui-ux-core-checklist", "destination": "/blog/lead-designers-ui-ux-core-checklist", "permanent": true },
+    { "source": "/agency-needs-to-embrace-social-media", "destination": "/blog/agency-needs-to-embrace-social-media", "permanent": true }
+  ],
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ]
+}

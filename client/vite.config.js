@@ -84,6 +84,45 @@ function documentFromJs({ siteUrl }) {
   };
 }
 
+/**
+ * Static hosting (Vercel) needs an index.html in the build output. This writes one
+ * at build time from `shared/document.js`, pointing at the hashed bundle files.
+ * Page titles/descriptions are then updated in the browser on every route.
+ */
+function indexHtmlForStaticHosting({ siteUrl }) {
+  return {
+    name: 'tod:index-html',
+    apply: 'build',
+    async generateBundle(_options, bundle) {
+      const entry = Object.values(bundle).find((chunk) => chunk.type === 'chunk' && chunk.isEntry);
+      if (!entry) return;
+
+      const css = [...(entry.viteMetadata?.importedCss ?? [])];
+      entry.imports.forEach((file) => bundle[file]?.viteMetadata?.importedCss?.forEach((f) => css.push(f)));
+
+      const head = [
+        ...css.map((file) => `<link rel="stylesheet" href="/${file}">`),
+        ...entry.imports.map((file) => `<link rel="modulepreload" href="/${file}">`),
+      ].join('\n    ');
+
+      const { renderDocument } = await import(pathToFileURL(path.resolve(rootDir, 'shared/document.js')).href);
+      const { getPageMeta } = await import(pathToFileURL(path.resolve(rootDir, 'shared/seo.js')).href);
+
+      this.emitFile({
+        type: 'asset',
+        fileName: 'index.html',
+        source: renderDocument({
+          meta: getPageMeta('/'),
+          pathname: '/',
+          siteUrl,
+          head,
+          body: `<script type="module" src="/${entry.fileName}"></script>`,
+        }),
+      });
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   // Reads client/.env (see client/.env.example)
   const env = loadEnv(mode, clientDir, '');
@@ -94,7 +133,13 @@ export default defineConfig(({ mode }) => {
     root: clientDir,
     publicDir: path.resolve(clientDir, 'public'),
     appType: 'custom',
-    plugins: [stylesFromJs(), tailwindcss(), react(), documentFromJs({ siteUrl })],
+    plugins: [
+      stylesFromJs(),
+      tailwindcss(),
+      react(),
+      documentFromJs({ siteUrl }),
+      indexHtmlForStaticHosting({ siteUrl }),
+    ],
     resolve: {
       alias: {
         '@': path.resolve(clientDir, 'src'),
