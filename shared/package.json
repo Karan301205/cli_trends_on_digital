@@ -1,0 +1,6 @@
+{
+  "name": "@trends-on-digital/shared",
+  "private": true,
+  "description": "Content, routes and page meta used by both the client and the server. No dependencies.",
+  "type": "module"
+}

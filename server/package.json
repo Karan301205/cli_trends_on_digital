@@ -1,0 +1,21 @@
+{
+  "name": "@trends-on-digital/server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Trends On Digital — Express API (and production host for the built client).",
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env index.js",
+    "start": "NODE_ENV=production node --env-file-if-exists=.env index.js"
+  },
+  "dependencies": {
+    "compression": "1.8.2",
+    "express": "5.1.0",
+    "helmet": "8.1.0",
+    "nodemailer": "10.5.0"
+  }
+}
